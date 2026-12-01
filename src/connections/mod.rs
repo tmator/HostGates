@@ -1,4 +1,5 @@
 pub mod embedded_rdp;
+pub(crate) mod rdp_clipboard;
 pub mod embedded_spice;
 pub mod native;
 pub mod rdp;

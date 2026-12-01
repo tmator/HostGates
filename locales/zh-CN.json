@@ -401,5 +401,8 @@
   "Activez le debug, puis relancez la connexion. Le journal reste en mémoire (500 événements maximum).": "启用调试后重新连接。日志保存在内存中（最多500条事件）。",
   "Copier le diagnostic": "复制诊断信息",
   "Compatibilité SSH ancienne (SHA-1 / CBC)": "旧版SSH兼容性（SHA-1 / CBC）",
-  "Pour les anciens switches uniquement. Active des algorithmes affaiblis pour cette session ; la vérification de la clé hôte reste obligatoire.": "仅用于旧交换机。为本次会话启用弱算法，仍须验证主机密钥。"
+  "Pour les anciens switches uniquement. Active des algorithmes affaiblis pour cette session ; la vérification de la clé hôte reste obligatoire.": "仅用于旧交换机。为本次会话启用弱算法，仍须验证主机密钥。",
+  "Presse-papiers texte bidirectionnel": "双向文本剪贴板",
+  "Lire le son distant sur cet ordinateur": "在此计算机上播放远程音频",
+  "Imprimantes locales (ouvre MSTSC / FreeRDP)": "本地打印机（打开 MSTSC / FreeRDP）"
 }

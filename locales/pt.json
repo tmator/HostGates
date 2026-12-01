@@ -401,5 +401,8 @@
   "Activez le debug, puis relancez la connexion. Le journal reste en mémoire (500 événements maximum).": "Ative a depuração e reconecte. O registro fica na memória (até 500 eventos).",
   "Copier le diagnostic": "Copiar diagnóstico",
   "Compatibilité SSH ancienne (SHA-1 / CBC)": "Compatibilidade SSH antiga (SHA-1 / CBC)",
-  "Pour les anciens switches uniquement. Active des algorithmes affaiblis pour cette session ; la vérification de la clé hôte reste obligatoire.": "Somente para switches antigos. Habilita algoritmos fracos nesta sessão; a verificação da chave do host continua obrigatória."
+  "Pour les anciens switches uniquement. Active des algorithmes affaiblis pour cette session ; la vérification de la clé hôte reste obligatoire.": "Somente para switches antigos. Habilita algoritmos fracos nesta sessão; a verificação da chave do host continua obrigatória.",
+  "Presse-papiers texte bidirectionnel": "Área de transferência de texto bidirecional",
+  "Lire le son distant sur cet ordinateur": "Reproduzir áudio remoto neste computador",
+  "Imprimantes locales (ouvre MSTSC / FreeRDP)": "Impressoras locais (abre MSTSC / FreeRDP)"
 }

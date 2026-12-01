@@ -66,6 +66,9 @@ pub fn connect(auth: &Auth) -> Result<ssh2::Session> {
     let mut session = ssh2::Session::new().map_err(error)?;
     configure_transport(&session, auth.legacy_ssh_transport)?;
     let modern = "ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256";
+    if auth.legacy_ssh_transport && !auth.legacy_ssh_rsa {
+        crate::diagnostics::record("SSH", "Legacy transport enabled, but ssh-rsa host keys remain disabled. Old switches may require BOTH session options.");
+    }
     let host_keys = if auth.legacy_ssh_rsa {
         crate::diagnostics::record("SSH", "RSA SHA-1 host key explicitly allowed for this session");
         format!("{modern},ssh-rsa")

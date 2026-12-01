@@ -18,7 +18,7 @@ Sur Ubuntu/Debian :
 sudo apt update
 sudo apt install build-essential curl pkg-config cmake perl \
   libdbus-1-dev libx11-dev libxkbcommon-dev libwayland-dev \
-  libegl1-mesa-dev libgl1-mesa-dev libssl-dev zlib1g-dev
+  libegl1-mesa-dev libgl1-mesa-dev libssl-dev zlib1g-dev libasound2-dev
 ```
 
 HostGates utilise Rust et une interface native egui/eframe. Node.js, Tauri et WebKit ne sont pas nécessaires. SQLite est embarqué par la dépendance Rust.

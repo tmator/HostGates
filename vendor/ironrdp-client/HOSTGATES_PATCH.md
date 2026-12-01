@@ -13,3 +13,5 @@ Smart cards/RDSTLS redirection are explicitly unsupported. Fixed SSH tunnels do
 not enable this feature.
 
 Interactive latency: enable TCP_NODELAY before TLS on outgoing TCP sockets (direct RDP for client; gateway and proxy sockets for MSTSGU).
+
+Clipboard: adapt the optional Windows backend message proxy to the bounded input channel using try_send. HostGates supplies its cross-platform text backend as a static channel and disables the OS-native backend. Sound uses the upstream CPAL backend.

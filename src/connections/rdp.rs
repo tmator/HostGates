@@ -4,6 +4,80 @@ use crate::{
 };
 use std::process::{Child, Command};
 
+/// Per-session RDP resources. Printer redirection requires a native RDP client.
+#[derive(Clone, Copy, Debug, serde::Serialize, serde::Deserialize)]
+#[serde(default)]
+pub struct Redirections {
+    pub clipboard: bool,
+    pub sound: bool,
+    pub printers: bool,
+}
+impl Default for Redirections {
+    fn default() -> Self {
+        Self {
+            clipboard: true,
+            sound: true,
+            printers: false,
+        }
+    }
+}
+impl Redirections {
+    pub fn file_settings(self, text: &mut String) {
+        let fields = ["redirectclipboard:", "redirectprinters:", "audiomode:"];
+        *text = text
+            .lines()
+            .filter(|line| !fields.iter().any(|field| line.starts_with(field)))
+            .map(|line| format!("{line}\r\n"))
+            .collect();
+        text.push_str(&format!(
+            "redirectclipboard:i:{}\r\nredirectprinters:i:{}\r\naudiomode:i:{}\r\n",
+            u8::from(self.clipboard),
+            u8::from(self.printers),
+            if self.sound { 0 } else { 2 }
+        ));
+    }
+    pub fn arguments(self, args: &mut Vec<String>) {
+        args.retain(|a| {
+            !matches!(a.as_str(), "+clipboard" | "-clipboard" | "/clipboard")
+                && !a.starts_with("/sound")
+                && !a.starts_with("/printer")
+        });
+        args.push(
+            if self.clipboard {
+                "+clipboard"
+            } else {
+                "-clipboard"
+            }
+            .into(),
+        );
+        if self.sound {
+            args.push("/sound".into());
+        }
+        if self.printers {
+            args.push("/printer".into());
+        }
+    }
+}
+
+#[test]
+fn redirection_settings_replace_imported_values_and_arguments() {
+    let settings = Redirections {
+        clipboard: false,
+        sound: false,
+        printers: true,
+    };
+    let mut file = "full address:s:server\r\nredirectclipboard:i:1\r\naudiomode:i:0\r\nredirectprinters:i:0\r\n".to_owned();
+    settings.file_settings(&mut file);
+    assert!(file.contains("full address:s:server\r\n"));
+    assert!(file.contains("redirectclipboard:i:0\r\n"));
+    assert!(file.contains("audiomode:i:2\r\n"));
+    assert_eq!(file.matches("redirectprinters:").count(), 1);
+    assert!(file.contains("redirectprinters:i:1\r\n"));
+    let mut args = vec!["/v:server".into(), "+clipboard".into(), "/sound".into()];
+    settings.arguments(&mut args);
+    assert_eq!(args, ["/v:server", "-clipboard", "/printer"]);
+}
+
 /// External-client display choice. Only known sizes can reach client arguments/files.
 #[derive(Default, Clone, Copy, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub enum DisplaySize {
@@ -212,8 +286,26 @@ impl RdpSession {
         routing: &Routing,
         display: DisplaySize,
     ) -> Result<Self> {
+        Self::launch_gateway_with_options(
+            s,
+            configured,
+            gateway,
+            routing,
+            display,
+            Redirections::default(),
+        )
+    }
+    pub fn launch_gateway_with_options(
+        s: &SessionInput,
+        configured: &str,
+        gateway: &Gateway,
+        routing: &Routing,
+        display: DisplaySize,
+        redirections: Redirections,
+    ) -> Result<Self> {
         let program = super::resolve_program(configured, super::ProgramKind::Rdp)?;
         let mut text = gateway.file_text_with_routing(s, routing)?;
+        redirections.file_settings(&mut text);
         text.push_str(&display.file_settings()?);
         let bytes = std::iter::once(0xfeffu16)
             .chain(text.encode_utf16())
@@ -237,12 +329,22 @@ impl RdpSession {
         password: &str,
         display: DisplaySize,
     ) -> Result<Self> {
+        Self::launch_with_options(s, configured, password, display, Redirections::default())
+    }
+    pub fn launch_with_options(
+        s: &SessionInput,
+        configured: &str,
+        password: &str,
+        display: DisplaySize,
+        redirections: Redirections,
+    ) -> Result<Self> {
         display.validate()?;
         let program = super::resolve_program(configured, super::ProgramKind::Rdp)?;
         s.validate()?;
-        if password.is_empty() && (!cfg!(windows) || display == DisplaySize::ClientDefault) {
+        if password.is_empty() && !cfg!(windows) {
             let mut args = arguments(s, cfg!(windows))?;
             display.apply_arguments(&mut args, cfg!(windows))?;
+            redirections.arguments(&mut args);
             return Self::launch_external(&program, args, "RDP");
         }
         if !password.is_empty() && s.username.is_empty() {
@@ -252,7 +354,7 @@ impl RdpSession {
         }
         #[cfg(windows)]
         {
-            let file = connection_file(s, password, display)?;
+            let file = connection_file_with_options(s, password, display, redirections)?;
             let mut client = Self::launch_external(
                 &program,
                 vec![file.path().to_string_lossy().into_owned()],
@@ -273,6 +375,7 @@ impl RdpSession {
             }
             let mut args = arguments(s, false)?;
             display.apply_arguments(&mut args, false)?;
+            redirections.arguments(&mut args);
             args.push("/from-stdin:force".into());
             let mut child = Command::new(program)
                 .args(args)
@@ -393,10 +496,20 @@ fn credential_file(s: &SessionInput, password: &str) -> Result<super::secret_fil
     connection_file(s, password, DisplaySize::default())
 }
 #[cfg(windows)]
+#[cfg(test)]
 fn connection_file(
     s: &SessionInput,
     password: &str,
     display: DisplaySize,
+) -> Result<super::secret_file::ClientFile> {
+    connection_file_with_options(s, password, display, Redirections::default())
+}
+#[cfg(windows)]
+fn connection_file_with_options(
+    s: &SessionInput,
+    password: &str,
+    display: DisplaySize,
+    redirections: Redirections,
 ) -> Result<super::secret_file::ClientFile> {
     s.validate()?;
     if password.contains('\0') {
@@ -424,6 +537,7 @@ fn connection_file(
         s.port, s.username, s.domain
     );
     text.push_str(&display.file_settings()?);
+    redirections.file_settings(&mut text);
     let bytes = std::iter::once(0xfeffu16)
         .chain(text.encode_utf16())
         .flat_map(u16::to_le_bytes)

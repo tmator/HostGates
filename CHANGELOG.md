@@ -1,5 +1,13 @@
 # Journal des versions
 
+## 0.9.1-beta.2 — 1er décembre 2026
+
+- Presse-papiers texte Unicode bidirectionnel et son dans les onglets IronRDP, Windows/Linux.
+- Options de redirection par session ; impression via MSTSC/FreeRDP externe explicitement sélectionné.
+- Journal SSH : distinction entre compatibilité du transport ancien et autorisation de la clé hôte ssh-rsa.
+- Traduction des options dans les 12 langues. Hyper-V reste en développement.
+- Voir les [notes et limites](docs/RELEASE_0.9.1-beta.2.md).
+
 ## 0.9.1-beta.1 — 1er décembre 2026
 
 - RDP : correction du plantage TLS au démarrage et des images bulk compressées non décodables. Conservation des erreurs de session.

@@ -401,5 +401,8 @@
   "Activez le debug, puis relancez la connexion. Le journal reste en mémoire (500 événements maximum).": "디버그를 켜고 다시 연결하세요. 로그는 메모리에 보관됩니다(최대 500개 이벤트).",
   "Copier le diagnostic": "진단 복사",
   "Compatibilité SSH ancienne (SHA-1 / CBC)": "구형 SSH 호환성(SHA-1 / CBC)",
-  "Pour les anciens switches uniquement. Active des algorithmes affaiblis pour cette session ; la vérification de la clé hôte reste obligatoire.": "구형 스위치 전용입니다. 이 세션에 취약한 알고리즘을 허용하며 호스트 키 검증은 유지됩니다."
+  "Pour les anciens switches uniquement. Active des algorithmes affaiblis pour cette session ; la vérification de la clé hôte reste obligatoire.": "구형 스위치 전용입니다. 이 세션에 취약한 알고리즘을 허용하며 호스트 키 검증은 유지됩니다.",
+  "Presse-papiers texte bidirectionnel": "양방향 텍스트 클립보드",
+  "Lire le son distant sur cet ordinateur": "이 컴퓨터에서 원격 오디오 재생",
+  "Imprimantes locales (ouvre MSTSC / FreeRDP)": "로컬 프린터 (MSTSC / FreeRDP 열기)"
 }

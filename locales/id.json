@@ -401,5 +401,8 @@
   "Activez le debug, puis relancez la connexion. Le journal reste en mémoire (500 événements maximum).": "Aktifkan debug lalu hubungkan kembali. Log disimpan dalam memori (maksimal 500 peristiwa).",
   "Copier le diagnostic": "Salin diagnostik",
   "Compatibilité SSH ancienne (SHA-1 / CBC)": "Kompatibilitas SSH lama (SHA-1 / CBC)",
-  "Pour les anciens switches uniquement. Active des algorithmes affaiblis pour cette session ; la vérification de la clé hôte reste obligatoire.": "Hanya untuk switch lama. Mengaktifkan algoritma lemah untuk sesi ini; verifikasi kunci host tetap diwajibkan."
+  "Pour les anciens switches uniquement. Active des algorithmes affaiblis pour cette session ; la vérification de la clé hôte reste obligatoire.": "Hanya untuk switch lama. Mengaktifkan algoritma lemah untuk sesi ini; verifikasi kunci host tetap diwajibkan.",
+  "Presse-papiers texte bidirectionnel": "Papan klip teks dua arah",
+  "Lire le son distant sur cet ordinateur": "Putar audio jarak jauh di komputer ini",
+  "Imprimantes locales (ouvre MSTSC / FreeRDP)": "Printer lokal (membuka MSTSC / FreeRDP)"
 }

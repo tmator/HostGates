@@ -25,6 +25,7 @@ pub struct SessionOptions {
     pub external_rdp: bool,
     pub rdp_client_override: Option<bool>,
     pub embedded_resolution: Option<(u16, u16)>,
+    pub rdp_redirections: crate::connections::rdp::Redirections,
     pub rdp_display: crate::connections::rdp::DisplaySize,
     pub rdp_routing: crate::connections::rdp::Routing,
     pub rdp_gateway: Option<crate::connections::rdp::Gateway>,
@@ -34,8 +35,10 @@ pub struct SessionOptions {
 }
 impl SessionOptions {
     pub fn uses_external_rdp(&self, global: bool) -> bool {
-        self.rdp_client_override
-            .unwrap_or(self.external_rdp || global)
+        self.rdp_redirections.printers
+            || self
+                .rdp_client_override
+                .unwrap_or(self.external_rdp || global)
     }
 
     pub(super) fn apply_rdp_import(&mut self, gateway: Option<crate::connections::rdp::Gateway>) {
@@ -681,6 +684,9 @@ if ui.small_button(crate::i18n::tr("×")).clicked(){login.options.key=PathBuf::n
             });
             ui.label(crate::i18n::tr("Passerelle SSH pour SSH, RDP, VNC ou Web. Un seul saut ; écoute locale uniquement."));
             if self.snapshot.sessions.iter().any(|s|s.uuid==self.advanced.options_id && s.data.protocol==crate::models::Protocol::RDP) {
+                ui.checkbox(&mut opt.rdp_redirections.clipboard, crate::i18n::tr("Presse-papiers texte bidirectionnel"));
+                ui.checkbox(&mut opt.rdp_redirections.sound, crate::i18n::tr("Lire le son distant sur cet ordinateur"));
+                ui.checkbox(&mut opt.rdp_redirections.printers, crate::i18n::tr("Imprimantes locales (ouvre MSTSC / FreeRDP)"));
                 if opt.external_rdp && opt.rdp_client_override.is_none() { opt.rdp_client_override = Some(true); }
                 egui::ComboBox::from_id_salt("session_rdp_client").selected_text(crate::i18n::tr(match opt.rdp_client_override {
                     None => "Utiliser le réglage général", Some(false) => "RDP intégré (IronRDP)", Some(true) => if cfg!(windows) { "RDP (mstsc)" } else { "RDP (FreeRDP)" },

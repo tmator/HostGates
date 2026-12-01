@@ -1,6 +1,6 @@
 [package]
 name = "hostgates"
-version = "0.9.1-beta.1"
+version = "0.9.1-beta.2"
 edition = "2024"
 rust-version = "1.98"
 description = "Gestionnaire natif de connexions distantes Windows et Linux"
@@ -14,7 +14,9 @@ rustls-native-certs = "0.8"
 rustls = { version = "0.23", default-features = false, features = ["std", "ring", "tls12"] }
 reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls-native-roots"] }
 sha2 = "0.10"
-ironrdp-client = { path = "vendor/ironrdp-client", features = ["rustls", "gateway"] }
+ironrdp-cliprdr = "0.7"
+ironrdp-core = "0.2"
+ironrdp-client = { path = "vendor/ironrdp-client", features = ["rustls", "gateway", "clipboard", "sound"] }
 tokio = { version = "1", features = ["rt", "sync", "time"] }
 ironrdp-pdu = "0.9"
 ironrdp-tls = { version = "0.3", features = ["rustls"] }

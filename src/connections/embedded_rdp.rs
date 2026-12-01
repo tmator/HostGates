@@ -26,6 +26,8 @@ struct CertificatePrompt {
 }
 pub struct EmbeddedRdp {
     requested_resolution: (u16, u16),
+    pub redirections: super::rdp::Redirections,
+    clipboard: super::rdp_clipboard::Bridge,
     gateway: Option<super::rdp::Gateway>,
     gateway_password: Secret,
     routing: super::rdp::Routing,
@@ -65,6 +67,8 @@ impl EmbeddedRdp {
         let (cert_tx, cert_rx) = mpsc::sync_channel(1);
         Self {
             requested_resolution: (1280, 720),
+            redirections: Default::default(),
+            clipboard: Default::default(),
             gateway: None,
             gateway_password: Secret::new(String::new()),
             routing: Default::default(),
@@ -110,6 +114,8 @@ impl EmbeddedRdp {
     }
     pub fn stop(&mut self) {
         self.release_input();
+        self.clipboard.clear();
+        self.clipboard = Default::default();
         self.stop.store(true, Ordering::Release);
         if let Some(tx) = self.input.take() {
             let _ = tx.try_send(RdpInputEvent::Close);
@@ -203,6 +209,19 @@ impl EmbeddedRdp {
         }
     }
     pub fn poll(&mut self, ctx: &egui::Context) {
+        if let Some(sender) = &self.input {
+            self.clipboard.flush(sender);
+        }
+        if self.redirections.clipboard && self.clipboard.take_paste() {
+            self.key(0x1d, false, true);
+            self.key(0x2f, false, true);
+            self.key(0x2f, false, false);
+            self.key(0x1d, false, false);
+        }
+        if self.clipboard.failed() {
+            self.status = "RDP : presse-papiers refusé ou saturé.".into();
+        }
+
         self.flush_input();
         if self.input.is_some()
             && self
@@ -345,11 +364,19 @@ impl EmbeddedRdp {
             // The current decoder does not handle slow-path bulk compression.
             // Advertising it makes servers send compressed bytes to the bitmap decoder.
             .with_compression(false)
+            .with_sound(self.redirections.sound)
+            .with_clipboard(ironrdp_client::config::ClipboardType::Disable)
             .with_autologon(true)
             .with_credssp(true)
             .with_tls(true)
             .with_server_pointer(true)
             .with_pointer_software_rendering(false);
+        if self.redirections.clipboard {
+            let bridge = self.clipboard.clone();
+            builder = builder.with_static_channel(move |_| {
+                Some(ironrdp_cliprdr::Cliprdr::new(Box::new(bridge.backend())))
+            });
+        }
         if let Some(gateway) = &self.gateway {
             gateway.validate()?;
             if gateway.credential_source == 1 {
@@ -393,6 +420,7 @@ impl EmbeddedRdp {
             self.status = "Utilisateur RDP requis.".into();
             return;
         }
+        self.clipboard = Default::default();
         let config = self.build_config();
         let mut config = match config {
             Ok(c) => c,
@@ -438,9 +466,16 @@ impl EmbeddedRdp {
                 }
                 match answer.recv_timeout(Duration::from_millis(100)) {
                     Ok(yes) => {
-                        crate::diagnostics::record("RDP/TLS", if yes { "Certificate accepted for this connection" } else { "Certificate rejected" });
+                        crate::diagnostics::record(
+                            "RDP/TLS",
+                            if yes {
+                                "Certificate accepted for this connection"
+                            } else {
+                                "Certificate rejected"
+                            },
+                        );
                         return yes;
-                    },
+                    }
                     Err(mpsc::RecvTimeoutError::Disconnected) => return false,
                     Err(_) => {}
                 }
@@ -478,6 +513,12 @@ impl EmbeddedRdp {
     }
     pub fn show(&mut self, ui: &mut egui::Ui, interactive: bool) {
         use crate::i18n::tr;
+        if interactive
+            && self.redirections.clipboard
+            && let Some(text) = self.clipboard.take_remote()
+        {
+            ui.ctx().copy_text(text);
+        }
         if let Some(prompt) = &self.certificate {
             ui.heading(tr("Certificat RDP non validé"));
             ui.label(&prompt.endpoint);
@@ -657,7 +698,12 @@ impl EmbeddedRdp {
                     PointerFlags::VERTICAL_WHEEL,
                     delta.y.clamp(-255., 255.) as i16,
                 ),
-                Event::Text(text) | Event::Paste(text) => {
+                Event::Paste(text) => {
+                    if !self.redirections.clipboard || !self.clipboard.publish(text) {
+                        self.status = "RDP : presse-papiers indisponible ou texte trop volumineux (1 Mio maximum).".into();
+                    }
+                }
+                Event::Text(text) => {
                     for c in text.encode_utf16().take(4096) {
                         self.send(Input::UnicodeKeyboardEvent(KeyboardFlags::empty(), c));
                         self.send(Input::UnicodeKeyboardEvent(KeyboardFlags::RELEASE, c));

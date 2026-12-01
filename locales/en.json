@@ -401,5 +401,8 @@
   "Activez le debug, puis relancez la connexion. Le journal reste en mémoire (500 événements maximum).": "Enable debugging, then reconnect. The log stays in memory (up to 500 events).",
   "Copier le diagnostic": "Copy diagnostics",
   "Compatibilité SSH ancienne (SHA-1 / CBC)": "Legacy SSH compatibility (SHA-1 / CBC)",
-  "Pour les anciens switches uniquement. Active des algorithmes affaiblis pour cette session ; la vérification de la clé hôte reste obligatoire.": "For older switches only. Enables weak algorithms for this session; host key verification remains required."
+  "Pour les anciens switches uniquement. Active des algorithmes affaiblis pour cette session ; la vérification de la clé hôte reste obligatoire.": "For older switches only. Enables weak algorithms for this session; host key verification remains required.",
+  "Presse-papiers texte bidirectionnel": "Two-way text clipboard",
+  "Lire le son distant sur cet ordinateur": "Play remote audio on this computer",
+  "Imprimantes locales (ouvre MSTSC / FreeRDP)": "Local printers (opens MSTSC / FreeRDP)"
 }

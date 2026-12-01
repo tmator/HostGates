@@ -70,7 +70,8 @@ impl HostGates {
     }
 
     fn workspace_interactive(&self) -> bool {
-        !self.debug_open && self.editor.is_none()
+        !self.debug_open
+            && self.editor.is_none()
             && self.proxmox.editor.is_none()
             && self.proxmox.login.is_none()
             && self.proxmox.delete.is_none()
@@ -173,6 +174,13 @@ impl HostGates {
             self.error = Some(e.to_string());
             return;
         }
+        rdp.redirections = self
+            .advanced
+            .preferences
+            .sessions
+            .get(&original.uuid)
+            .map(|o| o.rdp_redirections)
+            .unwrap_or_default();
         rdp.set_routing(
             self.advanced
                 .preferences
@@ -200,6 +208,13 @@ impl HostGates {
         });
     }
     pub(super) fn connect_external(&mut self, s: &Session, ctx: &egui::Context) {
+        let redirections = self
+            .advanced
+            .preferences
+            .sessions
+            .get(&s.uuid)
+            .map(|o| o.rdp_redirections)
+            .unwrap_or_default();
         let display = self
             .advanced
             .preferences
@@ -227,12 +242,13 @@ impl HostGates {
                 .map(|o| o.rdp_routing.clone())
                 .unwrap_or_default();
             #[cfg(windows)]
-            let client = RdpSession::launch_gateway_with_display(
+            let client = RdpSession::launch_gateway_with_options(
                 &s.data,
                 &self.snapshot.programs.rdp,
                 &gateway,
                 &routing,
                 display,
+                redirections,
             )
             .map(TabClient::Rdp);
             #[cfg(not(windows))]
@@ -245,6 +261,7 @@ impl HostGates {
                     .arguments_with_routing(&s.data, &routing)
                     .and_then(|mut args| {
                         display.apply_arguments(&mut args, false)?;
+                        redirections.arguments(&mut args);
                         Terminal::launch(&program, &args, ctx.clone())
                     })
             })
@@ -315,7 +332,11 @@ impl HostGates {
                         .sessions
                         .get(&s.uuid)
                         .is_some_and(|o| o.legacy_ssh_rsa),
-                    self.advanced.preferences.sessions.get(&s.uuid).is_some_and(|o| o.legacy_ssh_transport),
+                    self.advanced
+                        .preferences
+                        .sessions
+                        .get(&s.uuid)
+                        .is_some_and(|o| o.legacy_ssh_transport),
                 )
                 .and_then(|args| Terminal::launch(&program, &args, ctx.clone()))
                 .map(|t| TabClient::Terminal(Box::new(t), TerminalView::default()))
@@ -323,22 +344,24 @@ impl HostGates {
             Protocol::RDP => {
                 #[cfg(windows)]
                 {
-                    RdpSession::launch_with_display(
+                    RdpSession::launch_with_options(
                         &s.data,
                         &self.snapshot.programs.rdp,
                         &password,
                         display,
+                        redirections,
                     )
                     .map(TabClient::Rdp)
                 }
                 #[cfg(not(windows))]
                 {
                     if !password.is_empty() {
-                        RdpSession::launch_with_display(
+                        RdpSession::launch_with_options(
                             &s.data,
                             &self.snapshot.programs.rdp,
                             &password,
                             display,
+                            redirections,
                         )
                         .map(TabClient::Rdp)
                     } else {
@@ -355,6 +378,7 @@ impl HostGates {
                         crate::connections::rdp::arguments(&s.data, false)
                             .and_then(|mut args| {
                                 display.apply_arguments(&mut args, false)?;
+                                redirections.arguments(&mut args);
                                 Terminal::launch(&program, &args, ctx.clone())
                             })
                             .map(|t| TabClient::Terminal(Box::new(t), TerminalView::default()))

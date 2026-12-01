@@ -401,5 +401,8 @@
   "Activez le debug, puis relancez la connexion. Le journal reste en mémoire (500 événements maximum).": "डीबग चालू करके फिर कनेक्ट करें। लॉग मेमोरी में रहता है (अधिकतम 500 घटनाएँ)।",
   "Copier le diagnostic": "निदान कॉपी करें",
   "Compatibilité SSH ancienne (SHA-1 / CBC)": "पुराना SSH समर्थन (SHA-1 / CBC)",
-  "Pour les anciens switches uniquement. Active des algorithmes affaiblis pour cette session ; la vérification de la clé hôte reste obligatoire.": "केवल पुराने स्विच के लिए। इस सत्र में कमजोर एल्गोरिदम सक्षम करता है; होस्ट कुंजी सत्यापन आवश्यक रहता है।"
+  "Pour les anciens switches uniquement. Active des algorithmes affaiblis pour cette session ; la vérification de la clé hôte reste obligatoire.": "केवल पुराने स्विच के लिए। इस सत्र में कमजोर एल्गोरिदम सक्षम करता है; होस्ट कुंजी सत्यापन आवश्यक रहता है।",
+  "Presse-papiers texte bidirectionnel": "दोतरफ़ा टेक्स्ट क्लिपबोर्ड",
+  "Lire le son distant sur cet ordinateur": "इस कंप्यूटर पर दूरस्थ ऑडियो चलाएँ",
+  "Imprimantes locales (ouvre MSTSC / FreeRDP)": "स्थानीय प्रिंटर (MSTSC / FreeRDP खोलता है)"
 }

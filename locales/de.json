@@ -401,5 +401,8 @@
   "Activez le debug, puis relancez la connexion. Le journal reste en mémoire (500 événements maximum).": "Diagnose aktivieren und erneut verbinden. Das Protokoll bleibt im Speicher (maximal 500 Ereignisse).",
   "Copier le diagnostic": "Diagnose kopieren",
   "Compatibilité SSH ancienne (SHA-1 / CBC)": "Ältere SSH-Kompatibilität (SHA-1 / CBC)",
-  "Pour les anciens switches uniquement. Active des algorithmes affaiblis pour cette session ; la vérification de la clé hôte reste obligatoire.": "Nur für ältere Switches. Aktiviert schwache Algorithmen für diese Sitzung; der Hostschlüssel wird weiterhin geprüft."
+  "Pour les anciens switches uniquement. Active des algorithmes affaiblis pour cette session ; la vérification de la clé hôte reste obligatoire.": "Nur für ältere Switches. Aktiviert schwache Algorithmen für diese Sitzung; der Hostschlüssel wird weiterhin geprüft.",
+  "Presse-papiers texte bidirectionnel": "Textzwischenablage in beide Richtungen",
+  "Lire le son distant sur cet ordinateur": "Remoteaudio auf diesem Computer wiedergeben",
+  "Imprimantes locales (ouvre MSTSC / FreeRDP)": "Lokale Drucker (öffnet MSTSC / FreeRDP)"
 }

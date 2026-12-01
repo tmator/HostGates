@@ -401,5 +401,8 @@
   "Activez le debug, puis relancez la connexion. Le journal reste en mémoire (500 événements maximum).": "Activez le debug, puis relancez la connexion. Le journal reste en mémoire (500 événements maximum).",
   "Copier le diagnostic": "Copier le diagnostic",
   "Compatibilité SSH ancienne (SHA-1 / CBC)": "Compatibilité SSH ancienne (SHA-1 / CBC)",
-  "Pour les anciens switches uniquement. Active des algorithmes affaiblis pour cette session ; la vérification de la clé hôte reste obligatoire.": "Pour les anciens switches uniquement. Active des algorithmes affaiblis pour cette session ; la vérification de la clé hôte reste obligatoire."
+  "Pour les anciens switches uniquement. Active des algorithmes affaiblis pour cette session ; la vérification de la clé hôte reste obligatoire.": "Pour les anciens switches uniquement. Active des algorithmes affaiblis pour cette session ; la vérification de la clé hôte reste obligatoire.",
+  "Presse-papiers texte bidirectionnel": "Presse-papiers texte bidirectionnel",
+  "Lire le son distant sur cet ordinateur": "Lire le son distant sur cet ordinateur",
+  "Imprimantes locales (ouvre MSTSC / FreeRDP)": "Imprimantes locales (ouvre MSTSC / FreeRDP)"
 }

@@ -401,5 +401,8 @@
   "Activez le debug, puis relancez la connexion. Le journal reste en mémoire (500 événements maximum).": "デバッグを有効にして再接続してください。ログはメモリ内に保持されます（最大500件）。",
   "Copier le diagnostic": "診断をコピー",
   "Compatibilité SSH ancienne (SHA-1 / CBC)": "旧式SSHとの互換性（SHA-1 / CBC）",
-  "Pour les anciens switches uniquement. Active des algorithmes affaiblis pour cette session ; la vérification de la clé hôte reste obligatoire.": "古いスイッチ専用です。このセッションで弱いアルゴリズムを有効にします。ホスト鍵の検証は必須です。"
+  "Pour les anciens switches uniquement. Active des algorithmes affaiblis pour cette session ; la vérification de la clé hôte reste obligatoire.": "古いスイッチ専用です。このセッションで弱いアルゴリズムを有効にします。ホスト鍵の検証は必須です。",
+  "Presse-papiers texte bidirectionnel": "双方向テキストクリップボード",
+  "Lire le son distant sur cet ordinateur": "このコンピューターでリモート音声を再生",
+  "Imprimantes locales (ouvre MSTSC / FreeRDP)": "ローカルプリンター（MSTSC / FreeRDP を開く）"
 }

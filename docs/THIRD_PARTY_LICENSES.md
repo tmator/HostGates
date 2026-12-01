@@ -1,6 +1,6 @@
 # Inventaire des licences déclarées
 
-Généré le 4 novembre 2026 depuis Cargo.lock (HostGates 0.4.0 + modifications Proxmox/SPICE non publiées), toutes cibles. IronRDP client, connector, pdu et MSTSGU sont adaptés localement : voir les fichiers HOSTGATES_PATCH.md dans vendor/ et les licences associées. Cet inventaire ne remplace pas les notices.
+Généré le 1er décembre 2026 pour HostGates 0.9.1-beta.2 depuis Cargo.lock, toutes cibles. Les notices et les adaptations locales IronRDP sont livrées avec les distributions.
 
 | Composant | Version | Licence déclarée |
 |---|---|---|
@@ -16,6 +16,8 @@ Généré le 4 novembre 2026 depuis Cargo.lock (HostGates 0.4.0 + modifications 
 | aes-kw | 0.3.1 | MIT OR Apache-2.0 |
 | ahash | 0.8.12 | MIT OR Apache-2.0 |
 | aho-corasick | 1.1.5 | Unlicense OR MIT |
+| alsa | 0.11.0 | Apache-2.0/MIT |
+| alsa-sys | 0.4.0 | MIT |
 | android-activity | 0.6.1 | MIT OR Apache-2.0 |
 | android-properties | 0.2.2 | MIT |
 | anyhow | 1.0.104 | MIT OR Apache-2.0 |
@@ -63,6 +65,7 @@ Généré le 4 novembre 2026 depuis Cargo.lock (HostGates 0.4.0 + modifications 
 | cbc | 0.1.2 | MIT OR Apache-2.0 |
 | cbc | 0.2.1 | MIT OR Apache-2.0 |
 | cc | 1.8.0 | MIT OR Apache-2.0 |
+| cesu8 | 1.1.0 | Apache-2.0/MIT |
 | cfg-if | 1.0.5 | MIT OR Apache-2.0 |
 | cfg_aliases | 0.1.1 | MIT |
 | cfg_aliases | 0.2.2 | MIT |
@@ -85,6 +88,8 @@ Généré le 4 novembre 2026 depuis Cargo.lock (HostGates 0.4.0 + modifications 
 | core-graphics | 0.23.2 | MIT OR Apache-2.0 |
 | core-graphics-types | 0.1.3 | MIT OR Apache-2.0 |
 | core_detect | 1.0.0 | MIT/Apache-2.0 |
+| coreaudio-rs | 0.14.2 | MIT/Apache-2.0 |
+| cpal | 0.17.3 | Apache-2.0 |
 | cpubits | 0.1.1 | MIT OR Apache-2.0 |
 | cpufeatures | 0.2.17 | MIT OR Apache-2.0 |
 | cpufeatures | 0.3.1 | MIT OR Apache-2.0 |
@@ -107,6 +112,7 @@ Généré le 4 novembre 2026 depuis Cargo.lock (HostGates 0.4.0 + modifications 
 | cursor-icon | 1.2.0 | MIT OR Apache-2.0 OR Zlib |
 | curve25519-dalek | 5.0.0-rc.1 | BSD-3-Clause |
 | curve25519-dalek-derive | 0.1.1 | MIT/Apache-2.0 |
+| dasp_sample | 0.11.0 | MIT OR Apache-2.0 |
 | data-encoding | 2.11.1 | MIT |
 | dbus | 0.9.12 | Apache-2.0/MIT |
 | dbus-secret-service | 4.1.0 | MIT OR Apache-2.0 |
@@ -210,6 +216,7 @@ Généré le 4 novembre 2026 depuis Cargo.lock (HostGates 0.4.0 + modifications 
 | hkdf | 0.13.0 | MIT OR Apache-2.0 |
 | hmac | 0.12.1 | MIT OR Apache-2.0 |
 | hmac | 0.13.0 | MIT OR Apache-2.0 |
+| hostgates | 0.9.1-beta.2 | MIT |
 | http | 1.5.0 | MIT OR Apache-2.0 |
 | http-body | 1.1.0 | MIT |
 | http-body-util | 0.1.5 | MIT |
@@ -236,6 +243,8 @@ Généré le 4 novembre 2026 depuis Cargo.lock (HostGates 0.4.0 + modifications 
 | ironrdp-bulk | 0.1.1 | MIT OR Apache-2.0 |
 | ironrdp-cfg | 0.1.0 | MIT OR Apache-2.0 |
 | ironrdp-client | 0.1.0 | MIT OR Apache-2.0 |
+| ironrdp-cliprdr | 0.7.0 | MIT OR Apache-2.0 |
+| ironrdp-cliprdr-native | 0.7.0 | MIT OR Apache-2.0 |
 | ironrdp-connector | 0.10.0 | MIT OR Apache-2.0 |
 | ironrdp-core | 0.2.1 | MIT OR Apache-2.0 |
 | ironrdp-core | 0.3.1 | MIT OR Apache-2.0 |
@@ -248,6 +257,8 @@ Généré le 4 novembre 2026 depuis Cargo.lock (HostGates 0.4.0 + modifications 
 | ironrdp-pdu | 0.9.0 | MIT OR Apache-2.0 |
 | ironrdp-propertyset | 0.1.1 | MIT OR Apache-2.0 |
 | ironrdp-rdcleanpath | 0.2.2 | MIT OR Apache-2.0 |
+| ironrdp-rdpsnd | 0.9.0 | MIT OR Apache-2.0 |
+| ironrdp-rdpsnd-native | 0.7.0 | MIT OR Apache-2.0 |
 | ironrdp-session | 0.11.0 | MIT OR Apache-2.0 |
 | ironrdp-svc | 0.8.0 | MIT OR Apache-2.0 |
 | ironrdp-tls | 0.3.0 | MIT OR Apache-2.0 |
@@ -256,6 +267,7 @@ Généré le 4 novembre 2026 depuis Cargo.lock (HostGates 0.4.0 + modifications 
 | iso7816-tlv | 0.4.4 | ISC |
 | itertools | 0.15.0 | MIT OR Apache-2.0 |
 | itoa | 1.0.18 | MIT OR Apache-2.0 |
+| jni | 0.21.1 | MIT/Apache-2.0 |
 | jni | 0.22.4 | MIT OR Apache-2.0 |
 | jni-macros | 0.22.4 | MIT OR Apache-2.0 |
 | jni-sys | 0.3.1 | MIT OR Apache-2.0 |
@@ -272,6 +284,7 @@ Généré le 4 novembre 2026 depuis Cargo.lock (HostGates 0.4.0 + modifications 
 | libdbus-sys | 0.2.7 | Apache-2.0/MIT |
 | libloading | 0.8.9 | ISC |
 | libm | 0.2.16 | MIT |
+| libopus_sys | 0.3.3 | MIT |
 | libredox | 0.1.25 | MIT |
 | libsqlite3-sys | 0.36.0 | MIT |
 | libssh2-sys | 0.3.3 | MIT OR Apache-2.0 |
@@ -284,9 +297,11 @@ Généré le 4 novembre 2026 depuis Cargo.lock (HostGates 0.4.0 + modifications 
 | lock_api | 0.4.14 | MIT OR Apache-2.0 |
 | log | 0.4.34 | MIT OR Apache-2.0 |
 | lru-slab | 0.1.3 | MIT OR Apache-2.0 OR Zlib |
+| mach2 | 0.5.0 | BSD-2-Clause OR MIT OR Apache-2.0 |
 | md-5 | 0.10.6 | MIT OR Apache-2.0 |
 | md-5 | 0.11.0 | MIT OR Apache-2.0 |
 | md4 | 0.10.2 | MIT OR Apache-2.0 |
+| md4 | 0.11.0 | MIT OR Apache-2.0 |
 | memchr | 2.8.3 | Unlicense OR MIT |
 | memmap2 | 0.9.11 | MIT OR Apache-2.0 |
 | minimal-lexical | 0.2.1 | MIT/Apache-2.0 |
@@ -320,8 +335,12 @@ Généré le 4 novembre 2026 depuis Cargo.lock (HostGates 0.4.0 + modifications 
 | objc2 | 0.6.5 | MIT |
 | objc2-app-kit | 0.2.2 | MIT |
 | objc2-app-kit | 0.3.2 | Zlib OR Apache-2.0 OR MIT |
+| objc2-audio-toolbox | 0.3.2 | Zlib OR Apache-2.0 OR MIT |
+| objc2-avf-audio | 0.3.2 | Zlib OR Apache-2.0 OR MIT |
 | objc2-cloud-kit | 0.2.2 | MIT |
 | objc2-contacts | 0.2.2 | MIT |
+| objc2-core-audio | 0.3.2 | Zlib OR Apache-2.0 OR MIT |
+| objc2-core-audio-types | 0.3.2 | Zlib OR Apache-2.0 OR MIT |
 | objc2-core-data | 0.2.2 | MIT |
 | objc2-core-foundation | 0.3.2 | Zlib OR Apache-2.0 OR MIT |
 | objc2-core-graphics | 0.3.2 | Zlib OR Apache-2.0 OR MIT |
@@ -347,6 +366,7 @@ Généré le 4 novembre 2026 depuis Cargo.lock (HostGates 0.4.0 + modifications 
 | openssl-src | 300.6.1+3.6.3 | MIT/Apache-2.0 |
 | openssl-sys | 0.9.117 | MIT |
 | option-ext | 0.2.0 | MPL-2.0 |
+| opus2 | 0.4.0 | MIT/Apache-2.0 |
 | orbclient | 0.3.55 | MIT |
 | p256 | 0.14.0-rc.14 | Apache-2.0 OR MIT |
 | p384 | 0.14.0-rc.14 | Apache-2.0 OR MIT |
@@ -423,6 +443,7 @@ Généré le 4 novembre 2026 depuis Cargo.lock (HostGates 0.4.0 + modifications 
 | regex-syntax | 0.8.11 | MIT OR Apache-2.0 |
 | renderdoc-sys | 1.1.0 | MIT OR Apache-2.0 |
 | reqwest | 0.12.28 | MIT OR Apache-2.0 |
+| reqwest | 0.13.5 | MIT OR Apache-2.0 |
 | rfc6979 | 0.6.0-pre.0 | Apache-2.0 OR MIT |
 | rfd | 0.17.2 | MIT |
 | ring | 0.17.14 | Apache-2.0 AND ISC |
@@ -441,6 +462,8 @@ Généré le 4 novembre 2026 depuis Cargo.lock (HostGates 0.4.0 + modifications 
 | rustls | 0.23.46 | Apache-2.0 OR ISC OR MIT |
 | rustls-native-certs | 0.8.5 | Apache-2.0 OR ISC OR MIT |
 | rustls-pki-types | 1.15.1 | MIT OR Apache-2.0 |
+| rustls-platform-verifier | 0.7.1 | MIT OR Apache-2.0 |
+| rustls-platform-verifier-android | 0.2.0 | MIT OR Apache-2.0 |
 | rustls-webpki | 0.103.16 | ISC |
 | rustversion | 1.0.23 | MIT OR Apache-2.0 |
 | ryu | 1.0.23 | Apache-2.0 OR BSL-1.0 |
@@ -574,6 +597,8 @@ Généré le 4 novembre 2026 depuis Cargo.lock (HostGates 0.4.0 + modifications 
 | web-sys | 0.3.106 | MIT OR Apache-2.0 |
 | web-time | 1.1.0 | MIT OR Apache-2.0 |
 | webbrowser | 1.2.4 | MIT OR Apache-2.0 |
+| webpki-root-certs | 1.0.11 | CDLA-Permissive-2.0 |
+| webpki-roots | 1.0.11 | CDLA-Permissive-2.0 |
 | weezl | 0.1.12 | MIT OR Apache-2.0 |
 | wgpu | 30.0.1 | MIT OR Apache-2.0 |
 | wgpu-core | 30.0.1 | MIT OR Apache-2.0 |
@@ -598,22 +623,32 @@ Généré le 4 novembre 2026 depuis Cargo.lock (HostGates 0.4.0 + modifications 
 | windows-registry | 0.6.1 | MIT OR Apache-2.0 |
 | windows-result | 0.4.1 | MIT OR Apache-2.0 |
 | windows-strings | 0.5.1 | MIT OR Apache-2.0 |
+| windows-sys | 0.45.0 | MIT OR Apache-2.0 |
 | windows-sys | 0.52.0 | MIT OR Apache-2.0 |
 | windows-sys | 0.59.0 | MIT OR Apache-2.0 |
 | windows-sys | 0.61.2 | MIT OR Apache-2.0 |
+| windows-targets | 0.42.2 | MIT OR Apache-2.0 |
 | windows-targets | 0.52.6 | MIT OR Apache-2.0 |
 | windows-threading | 0.2.1 | MIT OR Apache-2.0 |
+| windows_aarch64_gnullvm | 0.42.2 | MIT OR Apache-2.0 |
 | windows_aarch64_gnullvm | 0.52.6 | MIT OR Apache-2.0 |
+| windows_aarch64_msvc | 0.42.2 | MIT OR Apache-2.0 |
 | windows_aarch64_msvc | 0.52.6 | MIT OR Apache-2.0 |
+| windows_i686_gnu | 0.42.2 | MIT OR Apache-2.0 |
 | windows_i686_gnu | 0.52.6 | MIT OR Apache-2.0 |
 | windows_i686_gnullvm | 0.52.6 | MIT OR Apache-2.0 |
+| windows_i686_msvc | 0.42.2 | MIT OR Apache-2.0 |
 | windows_i686_msvc | 0.52.6 | MIT OR Apache-2.0 |
+| windows_x86_64_gnu | 0.42.2 | MIT OR Apache-2.0 |
 | windows_x86_64_gnu | 0.52.6 | MIT OR Apache-2.0 |
+| windows_x86_64_gnullvm | 0.42.2 | MIT OR Apache-2.0 |
 | windows_x86_64_gnullvm | 0.52.6 | MIT OR Apache-2.0 |
+| windows_x86_64_msvc | 0.42.2 | MIT OR Apache-2.0 |
 | windows_x86_64_msvc | 0.52.6 | MIT OR Apache-2.0 |
 | winit | 0.30.13 | Apache-2.0 |
 | winnow | 1.0.4 | MIT |
 | winreg | 0.10.1 | MIT |
+| winrm-rs | 2.0.0 | MIT OR Apache-2.0 |
 | winscard | 0.3.3 | MIT/Apache-2.0 |
 | wit-bindgen | 0.57.1 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT |
 | writeable | 0.6.4 | Unicode-3.0 |
@@ -646,19 +681,3 @@ Généré le 4 novembre 2026 depuis Cargo.lock (HostGates 0.4.0 + modifications 
 | zmij | 1.0.23 | MIT |
 | zune-core | 0.5.3 | MIT OR Apache-2.0 OR Zlib |
 | zune-jpeg | 0.5.15 | MIT OR Apache-2.0 OR Zlib |
-
-## Ajouts du transport WinRM natif — 9 novembre 2026
-
-| Composant | Version | Licence déclarée |
-|---|---|---|
-| md4 | 0.11.0 | MIT OR Apache-2.0 |
-| reqwest | 0.13.5 | MIT OR Apache-2.0 |
-| rustls-platform-verifier | 0.7.1 | MIT OR Apache-2.0 |
-| rustls-platform-verifier-android | 0.2.0 | MIT OR Apache-2.0 |
-| webpki-root-certs | 1.0.11 | CDLA-Permissive-2.0 |
-| webpki-roots | 1.0.11 | CDLA-Permissive-2.0 |
-| winrm-rs | 2.0.0 | MIT OR Apache-2.0 |
-
-## Moteur SPICE natif optionnel
-
-L’intégration SPICE charge dynamiquement la bibliothèque système `libspice-client-glib` de [spice-gtk](https://www.spice-space.org/spice-gtk.html), sous LGPL-2.1-or-later, et ses dépendances GLib/GObject. HostGates ne les incorpore pas dans son EXE. Les installations VirtViewer et les paquets Linux conservent leurs propres notices et sources. Toute redistribution d’un dossier `spice-runtime` doit inclure les licences et satisfaire les obligations de toutes les bibliothèques qu’il contient. Les déclarations FFI de HostGates utilisent l’API C publique ; le code du moteur SPICE n’est pas recopié dans le projet.
