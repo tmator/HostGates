@@ -84,6 +84,7 @@ impl HostGates {
                 }
             });
             ui.menu_button(crate::i18n::tr("Aide"), |ui| {
+                if ui.button(crate::i18n::tr("Debug des connexions")).clicked() { self.debug_open = true; ui.close(); }
                 for (i, title) in super::help::TOPICS.iter().enumerate() {
                     if ui.button(crate::i18n::tr(title.0)).clicked() {
                         self.help_topic = i;

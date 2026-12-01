@@ -395,5 +395,11 @@
   "Linux : WinRM HTTPS natif et FreeRDP. Aucun Python requis. Consultez l’aide Hyper-V.": "Linux: native WinRM HTTPS and FreeRDP. No Python required. See Hyper-V help.",
   "Linux : WinRM HTTP/HTTPS natif et FreeRDP. En HTTP, les messages sont chiffrés avec NTLM.": "Linux: native HTTP/HTTPS WinRM and FreeRDP. HTTP messages are encrypted with NTLM.",
   "SPICE (bibliothèque native / ancien remote-viewer)": "SPICE (native library / legacy remote-viewer)",
-  "Transport WinRM": "WinRM transport"
+  "Transport WinRM": "WinRM transport",
+  "Debug des connexions": "Connection debug",
+  "Activer le debug des connexions": "Enable connection debugging",
+  "Activez le debug, puis relancez la connexion. Le journal reste en mémoire (500 événements maximum).": "Enable debugging, then reconnect. The log stays in memory (up to 500 events).",
+  "Copier le diagnostic": "Copy diagnostics",
+  "Compatibilité SSH ancienne (SHA-1 / CBC)": "Legacy SSH compatibility (SHA-1 / CBC)",
+  "Pour les anciens switches uniquement. Active des algorithmes affaiblis pour cette session ; la vérification de la clé hôte reste obligatoire.": "For older switches only. Enables weak algorithms for this session; host key verification remains required."
 }

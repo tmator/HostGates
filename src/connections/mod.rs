@@ -36,6 +36,13 @@ pub fn ssh_arguments_with_legacy(
     s: &crate::models::SessionInput,
     legacy_ssh_rsa: bool,
 ) -> crate::error::Result<Vec<String>> {
+    ssh_arguments_with_options(s, legacy_ssh_rsa, false)
+}
+pub fn ssh_arguments_with_options(
+    s: &crate::models::SessionInput,
+    legacy_ssh_rsa: bool,
+    legacy_transport: bool,
+) -> crate::error::Result<Vec<String>> {
     s.validate()?;
     let mut args = vec![
         "-tt".into(),
@@ -52,6 +59,9 @@ pub fn ssh_arguments_with_legacy(
     ];
     if legacy_ssh_rsa {
         args.extend(["-o".into(), "HostKeyAlgorithms=+ssh-rsa".into()]);
+    }
+    if legacy_transport {
+        args.extend(["-o".into(), "KexAlgorithms=+diffie-hellman-group14-sha1,diffie-hellman-group-exchange-sha1,diffie-hellman-group1-sha1".into(), "-o".into(), "Ciphers=+aes256-cbc,aes128-cbc".into(), "-o".into(), "MACs=+hmac-sha1".into()]);
     }
     if !s.username.is_empty() {
         args.extend(["-l".into(), s.username.clone()]);

@@ -29,6 +29,7 @@ pub struct SessionOptions {
     pub rdp_routing: crate::connections::rdp::Routing,
     pub rdp_gateway: Option<crate::connections::rdp::Gateway>,
     pub legacy_ssh_rsa: bool,
+    pub legacy_ssh_transport: bool,
     pub manual_external_auth: bool,
 }
 impl SessionOptions {
@@ -48,6 +49,7 @@ impl SessionOptions {
 #[derive(Default, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Preferences {
+    pub connection_debug: bool,
     pub proxmox_servers: Vec<crate::proxmox::Server>,
     pub language: String,
     pub default_external_rdp: bool,
@@ -178,6 +180,7 @@ fn auth(s: &Session, options: &SessionOptions, password: Secret) -> Auth {
         key: options.key.clone(),
         fingerprint: options.fingerprint.clone(),
         legacy_ssh_rsa: options.legacy_ssh_rsa,
+        legacy_ssh_transport: options.legacy_ssh_transport,
         endpoint: None,
     }
 }
@@ -449,6 +452,7 @@ impl HostGates {
                     }
                 }
                 Err(e) => {
+                    crate::diagnostics::record("SSH/tunnel", "Connection setup failed");
                     if let Some(login) = &mut self.advanced.login {
                         login.message = e.to_string();
                         login.offered_pin = None;
@@ -707,6 +711,8 @@ if ui.small_button(crate::i18n::tr("×")).clicked(){login.options.key=PathBuf::n
             ui.checkbox(&mut opt.manual_external_auth, crate::i18n::tr("Saisir le mot de passe dans le client externe (RDP / VNC)"));
             if self.snapshot.sessions.iter().any(|s|s.uuid==self.advanced.options_id&&s.data.protocol==crate::models::Protocol::SSH){ui.checkbox(&mut opt.external_ssh,crate::i18n::tr("Utiliser OpenSSH externe (sans volet SFTP intégré)"));
                 ui.checkbox(&mut opt.legacy_ssh_rsa, crate::i18n::tr("Autoriser la clé hôte ssh-rsa (SHA-1, serveur ancien)"));
+                ui.checkbox(&mut opt.legacy_ssh_transport, crate::i18n::tr("Compatibilité SSH ancienne (SHA-1 / CBC)"));
+                ui.small(crate::i18n::tr("Pour les anciens switches uniquement. Active des algorithmes affaiblis pour cette session ; la vérification de la clé hôte reste obligatoire."));
                 ui.small(crate::i18n::tr("À activer uniquement pour cette session si le serveur exige ssh-rsa. La vérification de son empreinte reste obligatoire."));}
             ui.label(crate::i18n::tr("Empreinte SHA-256 hexadécimale de la clé serveur"));ui.text_edit_singleline(&mut opt.fingerprint);
             ui.small(crate::i18n::tr("Ne modifiez une empreinte qu'après vérification indépendante de la nouvelle clé."));

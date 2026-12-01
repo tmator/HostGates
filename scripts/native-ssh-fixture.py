@@ -113,8 +113,12 @@ def serve(client):
         with paramiko.Transport(client) as t:
             # No moduli file in this fixture: do not advertise group exchange.
             t.get_security_options().kex = tuple(k for k in t.get_security_options().kex if "group-exchange" not in k)
-            if profile == "legacy-rsa":
+            if profile in {"legacy-rsa", "legacy-transport"}:
                 t.get_security_options().key_types = ("ssh-rsa",)
+            if profile == "legacy-transport":
+                t.get_security_options().kex = ("diffie-hellman-group14-sha1",)
+                t.get_security_options().ciphers = ("aes128-cbc",)
+                t.get_security_options().digests = ("hmac-sha1",)
             t.add_server_key(key)
             t.set_subsystem_handler("sftp", paramiko.SFTPServer, Files)
             server = Server()

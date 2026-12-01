@@ -347,6 +347,7 @@ impl RdpSession {
         args: Vec<String>,
         protocol: &str,
     ) -> Result<Self> {
+        crate::diagnostics::record("External client", "Starting process");
         let child = Command::new(program).args(args).spawn().map_err(|_| {
             AppError::Operation(format!("Impossible de lancer le client {protocol}."))
         })?;
@@ -363,7 +364,8 @@ impl RdpSession {
     pub fn poll(&mut self) {
         if !self.closed {
             match self.child.try_wait() {
-                Ok(Some(_)) => {
+                Ok(Some(code)) => {
+                    crate::diagnostics::process_exit(code);
                     self.closed = true;
                     self.status =
                         "Client externe fermé (ou transféré à un processus existant)".into();

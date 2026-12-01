@@ -40,6 +40,15 @@ pub struct SessionTab {
     pub client: TabClient,
 }
 impl SessionTab {
+    pub fn protocol_label(&self) -> &'static str {
+        match &self.client {
+            TabClient::EmbeddedRdp(_) => "RDP/IronRDP",
+            TabClient::EmbeddedSpice(_) => "SPICE",
+            TabClient::Rdp(_) => "RDP/VNC external",
+            TabClient::Terminal(_, _) => "SSH/terminal",
+            TabClient::Web => "Web",
+        }
+    }
     pub fn closed(&self) -> bool {
         match &self.client {
             TabClient::Web => false,
@@ -61,7 +70,7 @@ impl HostGates {
     }
 
     fn workspace_interactive(&self) -> bool {
-        self.editor.is_none()
+        !self.debug_open && self.editor.is_none()
             && self.proxmox.editor.is_none()
             && self.proxmox.login.is_none()
             && self.proxmox.delete.is_none()
@@ -138,6 +147,7 @@ impl HostGates {
     }
 
     pub(super) fn connect(&mut self, s: &Session, ctx: &egui::Context) {
+        crate::diagnostics::record(s.data.protocol.as_str(), "Connection requested");
         self.begin_connect(s, ctx);
     }
     pub(super) fn connect_embedded_rdp(&mut self, original: &Session, target: &Session) {
@@ -298,13 +308,14 @@ impl HostGates {
                         return;
                     }
                 };
-                crate::connections::ssh_arguments_with_legacy(
+                crate::connections::ssh_arguments_with_options(
                     &s.data,
                     self.advanced
                         .preferences
                         .sessions
                         .get(&s.uuid)
                         .is_some_and(|o| o.legacy_ssh_rsa),
+                    self.advanced.preferences.sessions.get(&s.uuid).is_some_and(|o| o.legacy_ssh_transport),
                 )
                 .and_then(|args| Terminal::launch(&program, &args, ctx.clone()))
                 .map(|t| TabClient::Terminal(Box::new(t), TerminalView::default()))

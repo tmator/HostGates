@@ -1,6 +1,27 @@
 use super::*;
 impl HostGates {
     pub(super) fn dialogs(&mut self, ctx: &egui::Context) {
+        if self.debug_open {
+            let mut open = true;
+            egui::Window::new(crate::i18n::tr("Debug des connexions")).open(&mut open).default_width(650.0).show(ctx, |ui| {
+                let previous = self.advanced.preferences.connection_debug;
+                if ui.checkbox(&mut self.advanced.preferences.connection_debug, crate::i18n::tr("Activer le debug des connexions")).changed() {
+                    if let Err(error) = self.advanced.save() {
+                        self.advanced.preferences.connection_debug = previous;
+                        self.error = Some(error.to_string());
+                    }
+                    crate::diagnostics::enable(self.advanced.preferences.connection_debug);
+                }
+                ui.label(crate::i18n::tr("Activez le debug, puis relancez la connexion. Le journal reste en mémoire (500 événements maximum)."));
+                ui.horizontal(|ui| {
+                    if ui.button(crate::i18n::tr("Copier le diagnostic")).clicked() { ui.ctx().copy_text(crate::diagnostics::report()); }
+                    if ui.button(crate::i18n::tr("Effacer")).clicked() { crate::diagnostics::clear(); }
+                });
+                egui::ScrollArea::vertical().max_height(350.0).show(ui, |ui| { ui.monospace(crate::diagnostics::report()); });
+            });
+            self.debug_open = open && !ctx.input(|i| i.key_pressed(egui::Key::Escape));
+        }
+
         if let Some((id, folder)) = self.confirm_delete.clone() {
             egui::Window::new(crate::i18n::tr("Confirmer la suppression"))
                 .id(egui::Id::new("delete_dialog"))
@@ -58,6 +79,7 @@ impl HostGates {
                     for lang in crate::i18n::languages(){ui.selectable_value(&mut self.advanced.preferences.language,lang.clone(),crate::i18n::language_name(&lang));}
                 });
                 if previous!=self.advanced.preferences.language && let Err(e)=self.advanced.save(){self.error=Some(e.to_string());}
+                if ui.button(crate::i18n::tr("Debug des connexions")).clicked() { self.debug_open = true; }
                 self.vault_settings(ui);ui.separator();
                 ui.heading(crate::i18n::tr("Client RDP par défaut"));
                 ui.selectable_value(&mut default_external, false, crate::i18n::tr("RDP intégré (IronRDP)"));

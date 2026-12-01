@@ -119,6 +119,7 @@ struct Session {
 unsafe extern "C" fn event(_channel: Obj, event: c_int, data: Obj) {
     // Signal userdata is owned by Channel and disconnected before that Box is dropped.
     let data = unsafe { &*data.cast::<ChannelData>() };
+    crate::diagnostics::spice_event(data.kind, event);
     if event == 10 {
         data.opened.store(true, Ordering::Release);
     }

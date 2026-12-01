@@ -395,5 +395,11 @@
   "Linux : WinRM HTTPS natif et FreeRDP. Aucun Python requis. Consultez l’aide Hyper-V.": "Linux: अंतर्निहित WinRM HTTPS और FreeRDP। Python आवश्यक नहीं है। Hyper-V सहायता देखें।",
   "Linux : WinRM HTTP/HTTPS natif et FreeRDP. En HTTP, les messages sont chiffrés avec NTLM.": "Linux: मूल HTTP/HTTPS WinRM और FreeRDP। HTTP संदेश NTLM से एन्क्रिप्ट किए जाते हैं।",
   "SPICE (bibliothèque native / ancien remote-viewer)": "SPICE (मूल लाइब्रेरी / पुराना remote-viewer)",
-  "Transport WinRM": "WinRM ट्रांसपोर्ट"
+  "Transport WinRM": "WinRM ट्रांसपोर्ट",
+  "Debug des connexions": "कनेक्शन डीबग",
+  "Activer le debug des connexions": "कनेक्शन डीबग सक्षम करें",
+  "Activez le debug, puis relancez la connexion. Le journal reste en mémoire (500 événements maximum).": "डीबग चालू करके फिर कनेक्ट करें। लॉग मेमोरी में रहता है (अधिकतम 500 घटनाएँ)।",
+  "Copier le diagnostic": "निदान कॉपी करें",
+  "Compatibilité SSH ancienne (SHA-1 / CBC)": "पुराना SSH समर्थन (SHA-1 / CBC)",
+  "Pour les anciens switches uniquement. Active des algorithmes affaiblis pour cette session ; la vérification de la clé hôte reste obligatoire.": "केवल पुराने स्विच के लिए। इस सत्र में कमजोर एल्गोरिदम सक्षम करता है; होस्ट कुंजी सत्यापन आवश्यक रहता है।"
 }

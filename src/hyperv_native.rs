@@ -64,6 +64,14 @@ fn client(server: &Server, secret: &str) -> Result<WinrmClient> {
 }
 
 fn remote_error(error: WinrmError) -> crate::error::AppError {
+    crate::diagnostics::record("Hyper-V/WinRM", match &error {
+        WinrmError::Timeout(_) => "Timeout",
+        WinrmError::Cancelled => "Cancelled",
+        WinrmError::Http(_) => "HTTP/TLS transport failure",
+        WinrmError::AuthFailed(_) => "Authentication rejected",
+        WinrmError::Ntlm(_) => "NTLM negotiation or message protection failure",
+        _ => "Remote operation failed",
+    });
     // The upstream errors may include server-controlled text. Never display it.
     match error {
         WinrmError::Timeout(_) | WinrmError::Cancelled => failure(

@@ -23,12 +23,29 @@ pub struct Auth {
     pub key: PathBuf,
     pub fingerprint: String,
     pub legacy_ssh_rsa: bool,
+    pub legacy_ssh_transport: bool,
     pub endpoint: Option<(String, u16)>,
 }
 fn error(e: impl std::fmt::Display) -> AppError {
     AppError::Operation(e.to_string())
 }
+const MODERN_KEX: &str = "curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,diffie-hellman-group14-sha256,diffie-hellman-group-exchange-sha256";
+const MODERN_CIPHERS: &str = "chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes128-ctr";
+const MODERN_MACS: &str = "hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha2-256,hmac-sha2-512";
+fn configure_transport(session: &ssh2::Session, legacy: bool) -> Result<()> {
+    let (kex, ciphers, macs) = if legacy {
+        crate::diagnostics::record("SSH", "Legacy transport explicitly enabled for this session");
+        (format!("{MODERN_KEX},diffie-hellman-group14-sha1,diffie-hellman-group-exchange-sha1,diffie-hellman-group1-sha1"),
+         format!("{MODERN_CIPHERS},aes256-cbc,aes128-cbc"),
+         format!("{MODERN_MACS},hmac-sha1"))
+    } else { (MODERN_KEX.into(), MODERN_CIPHERS.into(), MODERN_MACS.into()) };
+    session.method_pref(ssh2::MethodType::Kex, &kex).map_err(error)?;
+    for method in [ssh2::MethodType::CryptCs, ssh2::MethodType::CryptSc] { session.method_pref(method, &ciphers).map_err(error)?; }
+    for method in [ssh2::MethodType::MacCs, ssh2::MethodType::MacSc] { session.method_pref(method, &macs).map_err(error)?; }
+    Ok(())
+}
 pub fn connect(auth: &Auth) -> Result<ssh2::Session> {
+    crate::diagnostics::record("SSH", "Resolving endpoint and opening TCP connection");
     if auth.user.is_empty() {
         return Err(error("Utilisateur SSH requis."));
     }
@@ -45,16 +62,12 @@ pub fn connect(auth: &Auth) -> Result<ssh2::Session> {
         }
     }
     let tcp = tcp.ok_or_else(|| error("Connexion SSH impossible (délai 10 s par adresse)."))?;
+    crate::diagnostics::record("SSH", "TCP connected; negotiating SSH algorithms");
     let mut session = ssh2::Session::new().map_err(error)?;
-    session.method_pref(ssh2::MethodType::Kex,"curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,diffie-hellman-group14-sha256,diffie-hellman-group-exchange-sha256").map_err(error)?;
-    for method in [ssh2::MethodType::CryptCs, ssh2::MethodType::CryptSc] {
-        session.method_pref(method,"chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes128-ctr").map_err(error)?;
-    }
-    for method in [ssh2::MethodType::MacCs, ssh2::MethodType::MacSc] {
-        session.method_pref(method,"hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha2-256,hmac-sha2-512").map_err(error)?;
-    }
+    configure_transport(&session, auth.legacy_ssh_transport)?;
     let modern = "ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256";
     let host_keys = if auth.legacy_ssh_rsa {
+        crate::diagnostics::record("SSH", "RSA SHA-1 host key explicitly allowed for this session");
         format!("{modern},ssh-rsa")
     } else {
         modern.to_owned()
@@ -65,12 +78,15 @@ pub fn connect(auth: &Auth) -> Result<ssh2::Session> {
     session.set_tcp_stream(tcp);
     session.set_timeout(15000);
     session.handshake().map_err(|e| {
+        crate::diagnostics::record("SSH", "SSH handshake failed before authentication");
+        crate::diagnostics::ssh_code(e.code());
         if e.code() == ssh2::ErrorCode::Session(-5) {
-            error("Négociation cryptographique SSH impossible. Vérifiez les algorithmes et les clés hôte du serveur (Ed25519, ECDSA ou RSA-SHA2). Si le serveur propose uniquement ssh-rsa, activez son autorisation dans Options SSH / tunnel pour cette session. Les autres algorithmes anciens ne sont pas activés. Un serveur utilisant uniquement des certificats hôte peut nécessiter OpenSSH externe. Aucun mot de passe n'a encore été envoyé.")
+            error("Négociation cryptographique SSH impossible. Vérifiez les algorithmes et les clés hôte du serveur (Ed25519, ECDSA ou RSA-SHA2). Si le serveur propose uniquement ssh-rsa, activez son autorisation dans Options SSH / tunnel pour cette session. Pour un ancien switch exigeant SHA-1/CBC, activez aussi la compatibilité du transport SSH pour cette session. Un serveur utilisant uniquement des certificats hôte peut nécessiter OpenSSH externe. Aucun mot de passe n'a encore été envoyé.")
         } else {
             error(e)
         }
     })?;
+    crate::diagnostics::record("SSH", "SSH algorithms negotiated; checking host key");
     let digest = session
         .host_key_hash(ssh2::HashType::Sha256)
         .ok_or_else(|| error("Empreinte SSH indisponible."))?;
@@ -119,6 +135,7 @@ pub fn connect(auth: &Auth) -> Result<ssh2::Session> {
             auth.host, auth.port
         )));
     }
+    crate::diagnostics::record("SSH", "Host key accepted; authenticating");
     if !auth.key.as_os_str().is_empty() {
         session
             .userauth_pubkey_file(
@@ -142,6 +159,7 @@ pub fn connect(auth: &Auth) -> Result<ssh2::Session> {
     if !session.authenticated() {
         return Err(error("Authentification SSH refusée."));
     }
+    crate::diagnostics::record("SSH", "Authentication succeeded");
     Ok(session)
 }
 
@@ -158,6 +176,7 @@ impl Drop for Tunnel {
 impl Tunnel {
     pub fn start(auth: Auth, target: String, port: u16) -> Result<Self> {
         // Authenticate and verify the gateway before exposing a listener.
+        crate::diagnostics::record("SSH tunnel", "Opening forwarding connection");
         let initial = connect(&auth)?;
         // A distinct loopback host separates browser cookies between tunnels.
         // This is not authentication against other local processes.

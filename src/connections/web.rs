@@ -18,5 +18,6 @@ pub fn validated_url(value: &str) -> Result<url::Url> {
 }
 pub fn open(value: &str) -> Result<()> {
     let url = validated_url(value)?;
+    crate::diagnostics::record("WEB", "Opening default browser");
     webbrowser::open(url.as_str()).map_err(|_| AppError::Operation("Impossible d’ouvrir le navigateur par défaut. Vérifiez les applications par défaut de votre système.".into()))
 }

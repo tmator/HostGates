@@ -56,6 +56,7 @@ fn native_terminal_sftp_roundtrip_and_tunnel() {
         key: PathBuf::new(),
         fingerprint: "wrong".into(),
         legacy_ssh_rsa: false,
+        legacy_ssh_transport: false,
         endpoint: None,
     };
     assert!(native::connect(&auth).is_err());
@@ -142,7 +143,7 @@ fn native_terminal_sftp_roundtrip_and_tunnel() {
 #[test]
 #[ignore = "Requires Python and Paramiko; loopback fixture only"]
 fn modern_host_keys_negotiate_and_bad_password_is_rejected() {
-    for profile in ["ed25519", "ecdsa", "legacy-rsa"] {
+    for profile in ["ed25519", "ecdsa", "legacy-rsa", "legacy-transport"] {
         let dir = tempfile::tempdir().expect("tempdir");
         let _fixture = Fixture(
             std::process::Command::new("python")
@@ -166,14 +167,19 @@ fn modern_host_keys_negotiate_and_bad_password_is_rejected() {
             key: PathBuf::new(),
             fingerprint: std::fs::read_to_string(dir.path().join("fingerprint")).expect("pin"),
             legacy_ssh_rsa: false,
+        legacy_ssh_transport: false,
             endpoint: None,
         };
-        if profile == "legacy-rsa" {
+        if profile == "legacy-rsa" || profile == "legacy-transport" {
             assert!(
                 native::connect(&auth).is_err(),
                 "legacy disabled by default"
             );
             auth.legacy_ssh_rsa = true;
+            if profile == "legacy-transport" {
+                assert!(native::connect(&auth).is_err(), "host key exception alone must not enable legacy transport");
+                auth.legacy_ssh_transport = true;
+            }
             let pin = auth.fingerprint.clone();
             auth.fingerprint = "wrong".into();
             assert!(
@@ -197,7 +203,7 @@ fn modern_host_keys_negotiate_and_bad_password_is_rejected() {
             session.methods(ssh2::MethodType::HostKey),
             Some(if profile == "ed25519" {
                 "ssh-ed25519"
-            } else if profile == "legacy-rsa" {
+            } else if profile == "legacy-rsa" || profile == "legacy-transport" {
                 "ssh-rsa"
             } else {
                 "ecdsa-sha2-nistp256"

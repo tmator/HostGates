@@ -633,6 +633,7 @@ impl HostGates {
         secret: Secret,
         ctx: &egui::Context,
     ) {
+        crate::diagnostics::record("Proxmox/Hyper-V", "Request started");
         let program = if matches!(operation, Operation::Console(_)) {
             match crate::connections::resolve_program(
                 &self.snapshot.programs.spice,
@@ -737,6 +738,7 @@ impl HostGates {
             })
             .collect();
         for (id, result) in completed {
+            crate::diagnostics::record("Proxmox/Hyper-V", if result.is_ok() { "Request succeeded" } else { "Request failed" });
             let Some(job) = self.proxmox.jobs.remove(&id) else {
                 continue;
             };

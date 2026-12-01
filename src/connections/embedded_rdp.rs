@@ -219,6 +219,7 @@ impl EmbeddedRdp {
         }
         while let Some(event) = self.output.as_mut().and_then(|rx| rx.try_recv().ok()) {
             match event {
+                RdpOutputEvent::Progress(stage) => crate::diagnostics::record("RDP", stage),
                 RdpOutputEvent::Image {
                     buffer,
                     width,
@@ -249,16 +250,26 @@ impl EmbeddedRdp {
                         ));
                     }
                     self.dimensions = size;
+                    if self.status == "Connexion RDP…" {
+                        crate::diagnostics::record("RDP", "Desktop received");
+                    }
                     self.status.clear();
                 }
                 RdpOutputEvent::ConnectionFailure(e) => {
                     // Display nested transport/authentication errors, not only
                     // the connector's generic "GW connect: custom error" wrapper.
+                    crate::diagnostics::failure("RDP/connect", &e, e.location());
                     self.status = format!("RDP : {}", e.report());
                     self.stop();
                 }
-                RdpOutputEvent::Terminated(_) => {
-                    self.status = "Connexion RDP terminée.".into();
+                RdpOutputEvent::Terminated(result) => {
+                    self.status = match result {
+                        Ok(reason) => format!("RDP : {reason}"),
+                        Err(error) => {
+                            crate::diagnostics::failure("RDP/session", &error, error.location());
+                            format!("RDP : {}", error.report())
+                        }
+                    };
                     self.stop();
                 }
                 RdpOutputEvent::PointerDefault => {
@@ -331,6 +342,9 @@ impl EmbeddedRdp {
             } else {
                 ironrdp_pdu::rdp::capability_sets::MajorPlatformType::UNIX
             })
+            // The current decoder does not handle slow-path bulk compression.
+            // Advertising it makes servers send compressed bytes to the bitmap decoder.
+            .with_compression(false)
             .with_autologon(true)
             .with_credssp(true)
             .with_tls(true)
@@ -374,6 +388,7 @@ impl EmbeddedRdp {
         Ok(config)
     }
     fn start(&mut self, ctx: &egui::Context) {
+        crate::initialize_tls();
         if self.identity.username.trim().is_empty() {
             self.status = "Utilisateur RDP requis.".into();
             return;
@@ -398,6 +413,7 @@ impl EmbeddedRdp {
         let tx = self.cert_tx.clone();
         let repaint = ctx.clone();
         config.tls_callback = Some(Arc::new(move |der, endpoint, reason| {
+            crate::diagnostics::record("RDP/TLS", "Certificate requires user decision");
             let fingerprint = Sha256::digest(der)
                 .iter()
                 .map(|b| format!("{b:02X}"))
@@ -421,7 +437,10 @@ impl EmbeddedRdp {
                     return false;
                 }
                 match answer.recv_timeout(Duration::from_millis(100)) {
-                    Ok(yes) => return yes,
+                    Ok(yes) => {
+                        crate::diagnostics::record("RDP/TLS", if yes { "Certificate accepted for this connection" } else { "Certificate rejected" });
+                        return yes;
+                    },
                     Err(mpsc::RecvTimeoutError::Disconnected) => return false,
                     Err(_) => {}
                 }
@@ -434,6 +453,14 @@ impl EmbeddedRdp {
         self.output = Some(rx);
         self.password.zeroize();
         self.gateway_password.zeroize();
+        crate::diagnostics::record(
+            "RDP",
+            if self.gateway.is_some() {
+                "Connecting through RD Gateway"
+            } else {
+                "Connecting directly"
+            },
+        );
         self.status = "Connexion RDP…".into();
         let stop = self.stop.clone();
         let ctx = ctx.clone();
@@ -777,6 +804,14 @@ mod tests {
         }
         tab.mouse(PointerFlags::LEFT_BUTTON, 0);
         tab.key(0x1c, false, true);
+        assert!(
+            tab.build_config()
+                .expect("RDP config")
+                .connector()
+                .compression_type
+                .is_none(),
+            "do not advertise unsupported slow-path bulk compression"
+        );
         assert_eq!(tab.pending.len(), 5);
         let (tx, mut rx) = tokio::sync::mpsc::channel(1);
         tab.input = Some(tx);

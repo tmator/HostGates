@@ -1,5 +1,12 @@
 # Journal des versions
 
+## 0.9.1-beta.1 — 1er décembre 2026
+
+- RDP : correction du plantage TLS au démarrage et des images bulk compressées non décodables. Conservation des erreurs de session.
+- SSH : compatibilité SHA-1/CBC optionnelle par session pour les anciens switches.
+- Debug des connexions accessible depuis Aide et Paramètres, activable et copiable, limité à 500 événements en mémoire.
+- Hyper-V reste en développement. Voir les [notes de version](docs/RELEASE_0.9.1-beta.1.md).
+
 ## 0.9.0 — 11 novembre 2026
 
 Le support de SPICE est ajouté sur Windows et Linux. Les consoles des VM Proxmox s’ouvrent dans un onglet HostGates, avec le clavier, la souris et le plein écran. Un affichage SPICE doit être configuré pour la VM. Sous Windows, installer les bibliothèques Virt Viewer de même architecture que HostGates. Le DEB installe libspice-client-glib. Le RPM la recommande. Sur les distributions où elle est absente, les consoles SPICE nécessitent son installation séparée.

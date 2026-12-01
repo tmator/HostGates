@@ -61,6 +61,7 @@ pub struct HostGates {
     unlock_open: bool,
     unlock_password: crate::credentials::Secret,
     help_topic: usize,
+    debug_open: bool,
 }
 impl HostGates {
     pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
@@ -166,6 +167,7 @@ impl HostGates {
             unlock_open: false,
             unlock_password: zeroize::Zeroizing::new(String::new()),
             help_topic: 0,
+            debug_open: false,
         }
     }
     fn send(&mut self, action: Action) {
@@ -305,6 +307,7 @@ impl eframe::App for HostGates {
         if ctx.input(|i| !i.events.is_empty()) {
             self.advanced.last_activity = std::time::Instant::now();
         }
+        crate::diagnostics::enable(self.advanced.preferences.connection_debug);
         self.auto_lock();
         if crate::i18n::set_language(&self.advanced.preferences.language) {
             fonts::install(&ctx, &self.advanced.preferences.language);
@@ -334,6 +337,7 @@ impl eframe::App for HostGates {
             self.help_open = true;
         }
         for tab in &mut self.tabs {
+            let was_closed = tab.closed();
             match &mut tab.client {
                 tabs::TabClient::Terminal(t, _) => t.poll(),
                 tabs::TabClient::Rdp(r) => r.poll(),
@@ -341,6 +345,7 @@ impl eframe::App for HostGates {
                 tabs::TabClient::EmbeddedSpice(r) => r.poll(&ctx),
                 tabs::TabClient::Web => {}
             }
+            if !was_closed && tab.closed() { crate::diagnostics::record(tab.protocol_label(), "Connection closed"); }
         }
         if !self.tabs.is_empty() {
             ctx.request_repaint_after(std::time::Duration::from_millis(40));

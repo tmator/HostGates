@@ -52,6 +52,8 @@ use crate::config::{Config, RDCleanPathConfig, Transport};
 
 #[derive(Debug)]
 pub enum RdpOutputEvent {
+    /// A fixed stage label with no credentials or protocol payloads.
+    Progress(&'static str),
     Image {
         buffer: Vec<u32>,
         width: NonZeroU16,
@@ -877,6 +879,7 @@ async fn active_session(
     fake_events_interval: Option<Duration>,
     redirection_enabled: bool,
 ) -> SessionResult<RdpControlFlow> {
+    let _ = output_event_sender.send(RdpOutputEvent::Progress("Session activated")).await;
     let (mut reader, mut writer) = split_tokio_framed(framed);
     let desktop_size = connection_result.desktop_size;
     let mut image = DecodedImage::new(PixelFormat::RgbA32, desktop_size.width, desktop_size.height);

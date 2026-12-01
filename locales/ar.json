@@ -395,5 +395,11 @@
   "Linux : WinRM HTTPS natif et FreeRDP. Aucun Python requis. Consultez l’aide Hyper-V.": "Linux: ‏WinRM HTTPS مدمج وFreeRDP. لا حاجة إلى Python. راجع مساعدة Hyper-V.",
   "Linux : WinRM HTTP/HTTPS natif et FreeRDP. En HTTP, les messages sont chiffrés avec NTLM.": "Linux: ‏WinRM أصلي عبر HTTP/HTTPS وFreeRDP. تُشفّر رسائل HTTP باستخدام NTLM.",
   "SPICE (bibliothèque native / ancien remote-viewer)": "SPICE (المكتبة الأصلية / remote-viewer السابق)",
-  "Transport WinRM": "نقل WinRM"
+  "Transport WinRM": "نقل WinRM",
+  "Debug des connexions": "تصحيح أخطاء الاتصالات",
+  "Activer le debug des connexions": "تفعيل تصحيح أخطاء الاتصالات",
+  "Activez le debug, puis relancez la connexion. Le journal reste en mémoire (500 événements maximum).": "فعّل التصحيح ثم أعد الاتصال. يبقى السجل في الذاكرة (حتى 500 حدث).",
+  "Copier le diagnostic": "نسخ التشخيص",
+  "Compatibilité SSH ancienne (SHA-1 / CBC)": "توافق SSH القديم (SHA-1 / CBC)",
+  "Pour les anciens switches uniquement. Active des algorithmes affaiblis pour cette session ; la vérification de la clé hôte reste obligatoire.": "للمبدلات القديمة فقط. يفعّل خوارزميات ضعيفة لهذه الجلسة مع استمرار التحقق من مفتاح المضيف."
 }

@@ -144,6 +144,7 @@ impl EmbeddedSpice {
             input: Mutex::new(VecDeque::new()),
             ctx: ctx.clone(),
         });
+        crate::diagnostics::record("SPICE", "Opening native SPICE session through proxy");
         native::start(config, path.to_owned(), shared.clone())?;
         Ok(Self {
             shared,

@@ -213,6 +213,7 @@ pub(in crate::ui) fn sidebar_app() -> HostGates {
         unlock_open: false,
         unlock_password: zeroize::Zeroizing::new(String::new()),
         help_topic: 0,
+        debug_open: false,
     }
 }
 

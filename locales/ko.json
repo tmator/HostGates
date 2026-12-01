@@ -395,5 +395,11 @@
   "Linux : WinRM HTTPS natif et FreeRDP. Aucun Python requis. Consultez l’aide Hyper-V.": "Linux: 네이티브 WinRM HTTPS 및 FreeRDP. Python은 필요하지 않습니다. Hyper-V 도움말을 참조하세요.",
   "Linux : WinRM HTTP/HTTPS natif et FreeRDP. En HTTP, les messages sont chiffrés avec NTLM.": "Linux: 네이티브 HTTP/HTTPS WinRM 및 FreeRDP. HTTP 메시지는 NTLM으로 암호화됩니다.",
   "SPICE (bibliothèque native / ancien remote-viewer)": "SPICE (네이티브 라이브러리 / 기존 remote-viewer)",
-  "Transport WinRM": "WinRM 전송 방식"
+  "Transport WinRM": "WinRM 전송 방식",
+  "Debug des connexions": "연결 디버그",
+  "Activer le debug des connexions": "연결 디버그 활성화",
+  "Activez le debug, puis relancez la connexion. Le journal reste en mémoire (500 événements maximum).": "디버그를 켜고 다시 연결하세요. 로그는 메모리에 보관됩니다(최대 500개 이벤트).",
+  "Copier le diagnostic": "진단 복사",
+  "Compatibilité SSH ancienne (SHA-1 / CBC)": "구형 SSH 호환성(SHA-1 / CBC)",
+  "Pour les anciens switches uniquement. Active des algorithmes affaiblis pour cette session ; la vérification de la clé hôte reste obligatoire.": "구형 스위치 전용입니다. 이 세션에 취약한 알고리즘을 허용하며 호스트 키 검증은 유지됩니다."
 }

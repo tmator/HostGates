@@ -43,6 +43,9 @@ Les dix nouvelles traductions sont automatiques avec corrections ciblées. Le re
 
 ## Télécharger
 
+La [bêta 0.9.1](https://github.com/tmator/HostGates/releases/tag/v0.9.1-beta.1) corrige les fermetures IronRDP de la 0.9, ajoute une compatibilité SSH ancienne optionnelle et un journal activable dans **Aide → Debug des connexions**. [Notes détaillées](docs/RELEASE_0.9.1-beta.1.md).
+
+
 La [version stable 0.9](https://github.com/tmator/HostGates/releases/tag/v0.9.0) fournit l'exécutable Windows x64, son archive avec documentation et licences, ainsi que les paquets Linux **DEB et RPM pour x86-64**, accompagnés de leurs empreintes SHA-256. Les instructions de [compilation Windows](docs/BUILD_WINDOWS.md) et [compilation Linux](docs/BUILD_LINUX.md) sont disponibles dans la documentation.
 
 Pour Linux : **Debian 12+ / Ubuntu 22.04+** (DEB), **RHEL / Rocky / AlmaLinux 9+ et Fedora récent** (RPM). Installation et démarrage graphique de contrôle validés en conteneurs sur Debian 12, Ubuntu 22.04.5, Rocky 9.8 et Fedora 44. RHEL et AlmaLinux restent des cibles de compatibilité sans test direct. Voir le [guide des paquets Linux](docs/LINUX_PACKAGES.md).
